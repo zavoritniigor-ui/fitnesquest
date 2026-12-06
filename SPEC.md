@@ -26,7 +26,7 @@ The feel to reproduce: **targets come to the player, all the way.** Nothing is a
 - Player origin: floor, platform centre. +X right, +Y up, +Z forward along the current heading.
 - Eye point `E = (0, h_e, 0)`, `h_e = 0.93 × player height` (1.67 m for a 1.80 m player).
 - `D` = diameter of the target's cap ≈ 0.25 m (range 0.2–0.3).
-- Time unit: the beat. Timing rules are stated in beats so that they hold at any tempo.
+- Time unit: the beat. Timing rules are stated in beats; they were measured at one tempo, 95 BPM.
 
 ### 1.2 Beat grid of the analysed session
 
@@ -43,7 +43,7 @@ Applies to targets and triangles alike.
 
 **Measured**
 
-1. Every object appears at the portal exactly **2 beats** before its beat and reaches the player on that beat. First target: first visible at the ring at 21.55 s, gone at 22.83 s — 1.28 s, 2.03 beats. For three more targets the fitted width 2 beats before the vanish is 13.5–14.5 px, the same as at emergence.
+1. Every object appears at the portal exactly **2 beats** before its beat and reaches the player on that beat. First target: first visible at the ring at 21.55 s, gone at 22.83 s — 1.28 s, 2.03 beats. For three more targets the fitted width 2 beats before the vanish is 13.5–14.5 px, the same as at emergence. This was measured on one song at 95 BPM, where 2 beats are 1.26 s. Whether the rule is a fixed number of beats or a fixed time is **not known**; nothing was measured at other tempos.
 2. **Constant speed, no easing.** `1/width` is linear in time over the last 0.9 s before the vanish (R² = 0.99). Data: `data/target1-approach.csv`.
 3. Speed = **44–50 D per second** (11–12.5 m/s at D = 0.25 m).
 4. The portal is **about 60 D (15 m)** from the eyes. The target's apparent width in the 1024 px frame: 14 px at the portal, 110 px 0.15 s before the vanish, 300–450 px at the vanish.
@@ -55,7 +55,7 @@ Applies to targets and triangles alike.
 - In the two-portal section the rings are about 3 m apart, side by side.
 - Triangles appear at the portal as well and travel with the targets.
 
-**Do not** ease the approach, do not shorten it for fast songs, do not spawn nearer. A target that is visible for less than 2 beats is wrong.
+**Do not** ease the approach. Keep the travel time (2 beats by default), the speed (44–50 D/s) and the spawn distance as config values: they were measured at one tempo only, and on a fast song they cannot all stay the same (§12).
 
 ## 3. Where targets are struck
 
@@ -173,7 +173,7 @@ State of the code in the main checkout on 2026-12-06, and what the rules above r
 | File | Now | Required |
 |---|---|---|
 | `Assets/_Project/Scripts/Gameplay/ApproachCurve.cs` | eased: `Ease` 0.5 — slow at the portal, fastest at the end | linear (`Ease` = 1) |
-| `Assets/_Project/Scripts/Core/GameplayConfig.cs` | `reactionBeats` 3 / 2.5 / 2.5; travel time clamped to 1.1–1.35 s; `approachSpeed` 12 / 14 / 15 m/s; `approachEase` 0.5; `hitTimeWindow` 0.12 s | `reactionBeats` = 2 on all levels; clamp widened (about 0.6–2.0 s) so that 2 beats hold at any tempo; `approachEase` = 1; speed = 44–50 × D (about 12 m/s at D = 0.25 m); `hitTimeWindow` stays a tunable until measured |
+| `Assets/_Project/Scripts/Core/GameplayConfig.cs` | `reactionBeats` 3 / 2.5 / 2.5; travel time clamped to 1.1–1.35 s; `approachSpeed` 12 / 14 / 15 m/s; `approachEase` 0.5; `hitTimeWindow` 0.12 s | `reactionBeats` = 2 on all levels, as a config value (§2); clamp widened (about 0.6–2.0 s) so that 2 beats hold at any tempo; `approachEase` = 1; speed = 44–50 × D (about 12 m/s at D = 0.25 m), also a config value; `hitTimeWindow` stays a tunable until measured |
 | `Assets/_Project/Scripts/Core/BeatmapRulesConfig.cs` | `sideSwingSeries` = true (V6: targets only beside the body) | false — that rule is dropped |
 | `Assets/_Project/Scripts/Rhythm/SideSwingRemap.cs` | remaps targets to the side of the body | not used |
 | `Assets/_Project/Scripts/Gameplay/TargetPlacement.cs` | strike plane from the calibrated reach | strike zone in front of the upper body (§3): Z 0.25–0.5 m from the eyes, Y from eye level to −0.35 m, X ±0.35 m by hand |
@@ -189,6 +189,7 @@ Keep what already matches: no HUD in play, pooled objects, the DSP clock, swept 
 
 | Unknown | Recording that answers it |
 |---|---|
+| Approach on fast songs | a 60 s recording of a song at 120 BPM or more: is a target visible for 2 beats (a shorter time) or for about 1.3 s? |
 | Hit window; miss behaviour | 60 s of play with about 10 targets deliberately left alone, and some hit as early and as late as possible |
 | Score formula | the results screen after a session (score, accuracy, power) |
 | Strong-hit threshold | the same session: which hits get the firework and the grid |
@@ -200,7 +201,7 @@ Keep what already matches: no HUD in play, pooled objects, the DSP clock, swept 
 
 ## 13. Acceptance checklist
 
-1. A target is visible for exactly 2 beats at any tempo, and its distance to the strike point decreases linearly.
+1. A target is visible for 2 beats (a config value, §2), and its distance to the strike point decreases linearly.
 2. At the strike point the target is 0.25–0.5 m from the eyes, between eye level and 0.35 m below it, within ±0.35 m sideways.
 3. The player never needs to reach: with the bats held in front of the chest, every target can be hit.
 4. On contact the target disappears and shards appear in the same frame; sparks follow within 0.1 s.
