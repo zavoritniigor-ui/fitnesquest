@@ -1,10 +1,10 @@
-# Supernatural Flow — engine teardown and implementation brief
+# FitnesQuest — engine teardown and implementation brief
 
 **For:** the agent that writes the game code.
 **From:** the reverse-engineering agent.
 **Date:** 2026-12-06.
 
-**Goal.** The game engine must behave as close to Supernatural's Flow as possible, so that the workouts are as effective for the body as the original. There is no coach and no coached classes, and there are few music tracks; the engine itself is what has to match. Only mechanics are covered here — timing, geometry, feedback. No game files, assets, audio or footage are used or copied; everything comes from observing gameplay.
+**Goal.** The FitnesQuest engine must behave as close to the reference game as possible, so that the workouts are as effective for the body. There is no coach and no coached classes, and there are few music tracks; the engine itself is what has to match. Only mechanics are covered here — timing, geometry, feedback. No game files, assets, audio or footage are used or copied; everything comes from observing gameplay.
 
 ## 0. How to use this document
 
@@ -211,5 +211,5 @@ Keep what already matches: no HUD in play, pooled objects, the DSP clock, swept 
 ## 14. Method and sources
 
 - **First-person recording:** 79 s, 1024×1024, 72 Hz capture with dropped frames. Frame times were taken from the container, not from frame index ÷ fps. The recording is private and is not in this repository.
-- **Official tutorials (YouTube):** Flow Targets, Flow Triangles, Flow Turns, Flow Intensities, Leg Lifts & Fast Feet.
+- **Public tutorial videos of the reference game (YouTube):** five short videos on targets, triangles, turns, intensity levels and leg lifts.
 - **Scripts:** `tools/`. **Data:** `data/`.
