@@ -1,0 +1,6 @@
+{
+ "bpm": 95.09,
+ "beat_s": 0.631,
+ "first_beat_s": 0.21,
+ "note": "grid t = first_beat_s + k * beat_s; kick and clap onsets sit on this grid for the whole song"
+}
