@@ -1,0 +1,56 @@
+t_s,beat,beats_since_previous,section
+22.93,36.01,,"A single portal, target every 2 beats"
+24.18,37.99,1.98,"A single portal, target every 2 beats"
+25.46,40.01,2.02,"A single portal, target every 2 beats"
+26.72,42.01,2.00,"A single portal, target every 2 beats"
+27.96,43.97,1.96,"A single portal, target every 2 beats"
+29.23,46.00,2.02,"A single portal, target every 2 beats"
+30.54,48.07,2.07,"A single portal, target every 2 beats"
+31.79,50.05,1.98,B triangles every 2 beats with targets inside
+32.94,51.87,1.83,B triangles every 2 beats with targets inside
+34.18,53.83,1.96,B triangles every 2 beats with targets inside
+35.43,55.81,1.98,B triangles every 2 beats with targets inside
+36.69,57.82,2.00,B triangles every 2 beats with targets inside
+37.46,59.03,1.21,B triangles every 2 beats with targets inside
+38.60,60.83,1.80,B triangles every 2 beats with targets inside
+41.12,64.84,4.01,B triangles every 2 beats with targets inside
+42.05,66.31,1.47,C targets only
+43.01,67.83,1.52,C targets only
+44.29,69.86,2.02,D turn 1
+45.53,71.81,1.96,D turn 1
+46.15,72.81,0.99,D turn 1
+46.79,73.82,1.01,D turn 1
+47.44,74.85,1.03,D turn 1
+47.51,74.96,0.11,D turn 1
+48.04,75.80,0.84,E targets
+49.32,77.82,2.02,E targets
+50.57,79.80,1.98,F turn 2
+51.84,81.83,2.02,F turn 2
+52.46,82.80,0.97,"G two portals, streams"
+53.12,83.85,1.06,"G two portals, streams"
+53.39,84.27,0.42,"G two portals, streams"
+53.71,84.78,0.51,"G two portals, streams"
+54.34,85.79,1.01,"G two portals, streams"
+54.77,86.47,0.68,"G two portals, streams"
+55.00,86.83,0.35,"G two portals, streams"
+58.75,92.77,5.94,"G two portals, streams"
+61.89,97.74,4.97,"G two portals, streams"
+63.29,99.97,2.22,H lean
+64.59,102.03,2.07,H lean
+65.86,104.04,2.00,I triangles with pairs
+66.95,105.78,1.74,I triangles with pairs
+67.66,106.90,1.12,I triangles with pairs
+68.30,107.91,1.01,I triangles with pairs
+68.86,108.79,0.88,I triangles with pairs
+69.16,109.28,0.48,J targets
+70.25,110.99,1.72,J targets
+70.75,111.78,0.79,J targets
+70.87,111.98,0.20,J targets
+71.38,112.80,0.81,J targets
+71.70,113.30,0.51,J targets
+72.02,113.81,0.51,K triangles
+72.66,114.82,1.01,K triangles
+73.27,115.79,0.97,K triangles
+74.55,117.82,2.02,"L targets, end"
+75.30,119.00,1.19,"L targets, end"
+75.91,119.97,0.97,"L targets, end"
